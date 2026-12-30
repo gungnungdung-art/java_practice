@@ -3,14 +3,34 @@ package workshop.person.control;
 import workshop.person.entity.PersonEntity;
 
 public class PersonManager {
-    public static void main(String[] args) {
-        PersonEntity [] persons = new PersonEntity[2];
+	public static void main(String[] args) {
+		//배열 선언 및 생성
+		PersonEntity[] persons = new PersonEntity[10];
+		
+		PersonManager manager = new PersonManager();
+		manager.fillPersons(persons);
+		
+		manager.showPerson(persons);
+	}
 
-        persons[0] = new PersonEntity("홍길동", "0501011345789", "서울시 강남구", "031-1234-5678");
-        persons[1] = new PersonEntity("김길동", "0205081010607", "서울시 강북구", "02-9876-5432");
-        
-        for(PersonEntity person : persons) {
-            System.out.println(person.getName() + " " + person.getGender() + " " + person.getSsn() + " " + person.getAddress() + " " + person.getPhone());
+	public void showPerson(PersonEntity[] persons) {
+		for (PersonEntity person : persons) {
+			System.out.println(person.getName() + " " + person.getGender());
+		}
+	}
+
+	public void fillPersons(PersonEntity[] persons) {
+		persons[0] = new PersonEntity("이성호","7212121028102", "인천 계양구", "032-392-2932");
+		persons[1] = new PersonEntity("김하늘","7302132363217", "서울 강동구", "02-362-1932");
+	}
+
+    public int findBygender (PersonEntity[] persons, char gender) {
+        int Personcnt = 0;
+        for (PersonEntity person : persons) {
+            if (person.getGender() == gender) {
+                Personcnt++;
+            }
         }
+        return Personcnt;
     }
 }
